@@ -1,0 +1,24 @@
+databases:
+  - name: cognimetric-pg
+    databaseName: iq_test_db
+    user: iq_admin
+    plan: free
+
+services:
+  - type: web
+    name: m33-cognimetric-iq
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_questions && gunicorn iq_platform.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cognimetric-pg
+          property: connectionString
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "True"
