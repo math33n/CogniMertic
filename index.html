@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>m33 · CogniMetric — Cloud-Synced General IQ &amp; Multiple Intelligences Test</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; max-width: 100%; -webkit-text-size-adjust: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    html.dark body { background-color: #0f172a; color: #f1f5f9; }
+    html.dark header { background-color: #000000 !important; border-color: #1f2937 !important; }
+    html.dark header nav { background-color: #111827 !important; }
+    html.dark header nav button.bg-white { background-color: #1f2937 !important; color: #f8fafc !important; }
+    html.dark header #btn-theme-toggle, html.dark header #stopwatch-pill { background-color: #111827 !important; border-color: #1f2937 !important; color: #f8fafc !important; }
+    html.dark footer { background-color: #090d16 !important; border-color: #1f2937 !important; }
+    html.dark .bg-white { background-color: #1e293b !important; }
+    html.dark .bg-slate-50 { background-color: #0f172a !important; }
+    html.dark .bg-slate-100 { background-color: #334155 !important; }
+    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300 { border-color: #334155 !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155 !important; }
+    html.dark .text-slate-900 { color: #f8fafc !important; }
+    html.dark .text-slate-800 { color: #e2e8f0 !important; }
+    html.dark .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark .text-slate-600, html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .text-slate-400 { color: #64748b !important; }
+    html.dark input { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    html.dark .hover\:bg-slate-50:hover { background-color: #263549 !important; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155 !important; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #475569 !important; }
+    html.dark .bg-indigo-50 { background-color: rgba(79, 70, 229, 0.2) !important; border-color: rgba(99, 102, 241, 0.35) !important; }
+    html.dark .text-indigo-900, html.dark .text-indigo-700, html.dark .text-indigo-600 { color: #a5b4fc !important; }
+    html.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.28) !important; }
+    html.dark .bg-emerald-50 { background-color: rgba(5, 150, 105, 0.18) !important; border-color: rgba(16, 185, 129, 0.35) !important; }
+    html.dark .text-emerald-900, html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.25) !important; }
+    html.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.18) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+    html.dark .text-amber-900, html.dark .text-amber-700 { color: #fcd34d !important; }
+    html.dark .bg-purple-50 { background-color: rgba(147, 51, 234, 0.2) !important; border-color: rgba(168, 85, 247, 0.35) !important; }
+    html.dark .text-purple-900, html.dark .text-purple-700 { color: #d8b4fe !important; }
+    html.dark #toast-box { background-color: #f8fafc !important; color: #0f172a !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 shrink-0 order-1">
+        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl shadow-sm" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="m33 logo">
+          <defs>
+            <linearGradient id="m33Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#m33Grad)"/>
+          <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <text x="32" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.8">m33</text>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 text-sm">m33 · CogniMetric</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">Cloud-Synced IQ Platform</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 order-2 sm:order-3">
+        <div id="cloud-live-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700" title="All results sync automatically to shared Cloud PostgreSQL">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="hidden sm:inline">Cloud Live</span>
+        </div>
+        <button id="btn-theme-toggle" type="button" aria-label="Toggle light or dark mode"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+        <div id="stopwatch-pill" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs sm:text-sm font-mono font-semibold text-slate-700 shrink-0">
+          <span id="stopwatch-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="stopwatch-display">00:00</span>
+        </div>
+      </div>
+
+      <nav class="w-full sm:w-auto order-3 sm:order-2 grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button id="nav-test" type="button" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-center">Take Test</button>
+        <button id="nav-results" type="button" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-center">Results</button>
+        <button id="nav-leaderboard" type="button" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1 sm:gap-1.5">
+          <span>Leaderboard</span>
+          <span id="lb-count-badge" class="bg-indigo-100 text-indigo-700 text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8 flex-1">
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium max-w-sm"></div>
+
+    <!-- VIEW 1: INTAKE -->
+    <section id="view-intake" class="fade-in max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
+          44 Questions · 9 Intelligence Categories · Live Cloud Leaderboard
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">General IQ &amp; Multiple Intelligences Assessment</h1>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+          Enter your name and age to begin. Every completed score is permanently saved to the cloud so everyone with this link can compare results against each other and the <strong>World Average (100)</strong> baseline. Taking multiple tests preserves all previous scores.
+        </p>
+
+        <form id="intake-form" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div class="sm:col-span-2">
+            <label for="input-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Full Name</label>
+            <input id="input-name" type="text" required maxlength="120" placeholder="Enter test-taker's name"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="input-age" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Age</label>
+            <input id="input-age" type="number" required min="5" max="120" placeholder="e.g., 21"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
+          </div>
+          <div class="sm:col-span-3 flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+              Start Assessment
+            </button>
+            <button type="button" id="btn-go-lb-from-intake" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              View Public Leaderboard
+            </button>
+            <button type="button" id="btn-share-link" class="px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">
+              Copy Share Link
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">9 Intelligence Domains Assessed (4–5 Questions Each · 44 Total)</h2>
+          <div id="intake-categories-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TEST RUNNER -->
+    <section id="view-test" class="hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">Participant</div>
+            <div id="test-participant-label" class="text-base font-bold text-slate-900"></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-slate-500">Progress</div>
+              <div id="test-progress-text" class="text-sm font-bold text-indigo-600">0 / 44 answered</div>
+            </div>
+            <button id="btn-reset-during-test" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+              Reset / New Person
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-4">
+          <div id="test-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="mt-3 text-xs text-slate-500 flex items-center gap-1.5">
+          <span>Stopwatch:</span>
+          <span id="stopwatch-status-text" class="font-semibold text-amber-600">Waiting for your first answer...</span>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="q-category-badge" class="px-2.5 py-1 rounded-full text-xs font-bold text-white"></span>
+            <span id="q-difficulty-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 uppercase"></span>
+            <span id="q-number-label" class="text-xs font-semibold text-slate-400 ml-auto"></span>
+          </div>
+          <h2 id="q-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <div id="q-options" class="mt-5 grid grid-cols-1 gap-3"></div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-prev-q" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 text-sm font-semibold transition">Previous</button>
+          <div class="flex items-center gap-2">
+            <button id="btn-next-q" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-sm font-semibold transition">Next</button>
+            <button id="btn-submit-test" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+              Submit &amp; Sync to Cloud
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <div class="text-xs font-semibold text-slate-500 mb-2">Question Navigator</div>
+          <div id="q-nav-dots" class="grid grid-cols-9 sm:flex sm:flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-results" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Cloud-Synced IQ Profile</div>
+            <h2 id="res-title" class="text-2xl font-extrabold text-slate-900 mt-1"></h2>
+            <p id="res-subtitle" class="text-sm text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-reset-from-results" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              Reset for Next Person
+            </button>
+            <button id="btn-view-lb-from-results" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+              Compare on Leaderboard
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5 sm:mt-6">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-semibold text-indigo-700">Composite General IQ</div>
+            <div id="kpi-iq" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1">--</div>
+            <div id="kpi-percentile" class="text-xs text-indigo-600 mt-1"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-700">Highest IQ Type</div>
+            <div id="kpi-dominant" class="text-base sm:text-xl font-extrabold text-emerald-900 mt-1 break-words">--</div>
+            <div id="kpi-dominant-pct" class="text-xs text-emerald-700 mt-1"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+            <div class="text-xs font-semibold text-amber-700">Accuracy</div>
+            <div id="kpi-accuracy" class="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-1">--</div>
+            <div id="kpi-raw" class="text-xs text-amber-700 mt-1"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600">Stopwatch Time</div>
+            <div id="kpi-time" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono mt-1">--</div>
+            <div class="text-xs text-slate-500 mt-1">Measured from 1st answer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">9-Intelligence Radar vs World Average (100)</h3>
+          <div class="relative h-80 sm:h-72"><canvas id="chart-res-radar"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Cognitive Strength Share (Pie Chart)</h3>
+          <div class="relative h-80 sm:h-72"><canvas id="chart-res-pie"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Category IQ vs World Average (Bar Graph)</h3>
+        <div class="relative h-72"><canvas id="chart-res-bar"></canvas></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PUBLIC CLOUD LEADERBOARD -->
+    <section id="view-leaderboard" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Public Cloud IQ Leaderboard</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Synced live across all devices in Cloud PostgreSQL · Auto-refreshes every 5s · All previous attempts preserved</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-new-taker-from-lb" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              + Take Test
+            </button>
+            <button id="btn-refresh-lb" type="button" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+              Refresh Now
+            </button>
+            <button id="btn-share-link-lb" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+              Copy Link
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-4 sm:mt-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Total Cloud Attempts</div>
+            <div id="lb-kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-semibold text-indigo-700">Group Average IQ</div>
+            <div id="lb-kpi-avg" class="text-2xl font-extrabold text-indigo-900 mt-1">100.0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-700">Highest IQ</div>
+            <div id="lb-kpi-top" class="text-xl font-extrabold text-emerald-900 mt-1 truncate">100 (World Avg)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-100">
+            <div class="text-xs font-semibold text-purple-700">Most Common Type</div>
+            <div id="lb-kpi-common" class="text-lg font-extrabold text-purple-900 mt-1 truncate">Balanced Baseline</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Participant IQ vs World Average (Bar Graph)</h3>
+          <div class="relative h-72"><canvas id="chart-lb-bar"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Dominant Intelligence Distribution (Pie Chart)</h3>
+          <div class="relative h-80 sm:h-72"><canvas id="chart-lb-pie"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Head-to-Head 9-Intelligence Radar (Top Participants vs World Average)</h3>
+        <div class="relative h-96 sm:h-80"><canvas id="chart-lb-radar"></canvas></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">All Public Results (Click Inspect to View Anyone's Charts)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Rank</th>
+                <th class="px-4 py-3">Name</th>
+                <th class="px-4 py-3">Age</th>
+                <th class="px-4 py-3">Composite IQ</th>
+                <th class="px-4 py-3">Highest IQ Type</th>
+                <th class="px-4 py-3">Accuracy</th>
+                <th class="px-4 py-3">Time</th>
+                <th class="px-4 py-3 text-right">Profile</th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 px-4">
+    m33 · CogniMetric Educational IQ &amp; Multiple Intelligences Platform · Cloud PostgreSQL Live Sync
+  </footer>
+
+  <script>
+    const state = {
+      categories: [],
+      questions: [],
+      worldAverage: null,
+      participant: { name: '', age: null },
+      currentIndex: 0,
+      answers: {},
+      timerStarted: false,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      lastResult: null,
+      leaderboard: [],
+      charts: {},
+    };
+
+    const THEME_STORAGE_KEY = 'cognimetric_theme_v1';
+
+    function getCookie(name) {
+      const m = document.cookie.match('(^|;)\s*' + name + '\s*=\s*([^;]+)');
+      return m ? m.pop() : '';
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-box');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function copyShareLink() {
+      const url = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Public link copied! Share it with anyone.')).catch(() => showToast(url));
+      } else {
+        showToast('Share URL: ' + url);
+      }
+    }
+
+    function applyChartThemeDefaults() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.color = isDark ? '#cbd5e1' : '#475569';
+        Chart.defaults.borderColor = isDark ? 'rgba(148,163,184,0.2)' : 'rgba(148,163,184,0.25)';
+      }
+    }
+
+    function setTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+      try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      applyChartThemeDefaults();
+      if (state.lastResult && !document.getElementById('view-results').classList.contains('hidden')) renderResults(state.lastResult);
+      if (!document.getElementById('view-leaderboard').classList.contains('hidden')) renderLeaderboardUI();
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+      setTheme(saved);
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      });
+    }
+
+    function startStopwatchIfNeeded() {
+      if (state.timerStarted) return;
+      state.timerStarted = true;
+      const startTs = Date.now() - state.elapsedSeconds * 1000;
+      document.getElementById('stopwatch-dot').className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      document.getElementById('stopwatch-status-text').textContent = 'Running (started on 1st answer)';
+      document.getElementById('stopwatch-status-text').className = 'font-semibold text-emerald-600';
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds = (Date.now() - startTs) / 1000;
+        document.getElementById('stopwatch-display').textContent = fmtTime(state.elapsedSeconds);
+      }, 250);
+    }
+
+    function stopStopwatch() {
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+      document.getElementById('stopwatch-dot').className = 'w-2 h-2 rounded-full bg-slate-400';
+    }
+
+    function resetForNewParticipant() {
+      stopStopwatch();
+      state.participant = { name: '', age: null };
+      state.currentIndex = 0;
+      state.answers = {};
+      state.timerStarted = false;
+      state.elapsedSeconds = 0;
+      document.getElementById('stopwatch-display').textContent = '00:00';
+      document.getElementById('stopwatch-status-text').textContent = 'Waiting for your first answer...';
+      document.getElementById('stopwatch-status-text').className = 'font-semibold text-amber-600';
+      document.getElementById('input-name').value = '';
+      document.getElementById('input-age').value = '';
+      switchView('intake');
+    }
+
+    function switchView(view) {
+      ['intake', 'test', 'results', 'leaderboard'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      const activeCls = 'bg-white text-indigo-700 shadow-sm';
+      const idleCls = 'text-slate-600 hover:text-slate-900';
+      document.getElementById('nav-test').className = 'px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-center ' + (view === 'intake' || view === 'test' ? activeCls : idleCls);
+      document.getElementById('nav-results').className = 'px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-center ' + (view === 'results' ? activeCls : idleCls);
+      document.getElementById('nav-leaderboard').className = 'px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1 sm:gap-1.5 ' + (view === 'leaderboard' ? activeCls : idleCls);
+    }
+
+    function destroyChart(id) {
+      if (state.charts[id]) { state.charts[id].destroy(); delete state.charts[id]; }
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const cat = state.categories.find(c => c.slug === q.category) || { name: q.category, color: '#4f46e5' };
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById('test-participant-label').textContent = `${state.participant.name} (Age ${state.participant.age})`;
+      document.getElementById('test-progress-text').textContent = `${answeredCount} / ${state.questions.length} answered`;
+      document.getElementById('test-progress-bar').style.width = `${(answeredCount / state.questions.length) * 100}%`;
+
+      const badge = document.getElementById('q-category-badge');
+      badge.textContent = cat.name;
+      badge.style.backgroundColor = cat.color;
+      document.getElementById('q-difficulty-badge').textContent = q.difficulty;
+      document.getElementById('q-number-label').textContent = `Question ${state.currentIndex + 1} of ${state.questions.length}`;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      const optWrap = document.getElementById('q-options');
+      optWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const selected = state.answers[q.code] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-xl border transition flex items-start gap-3 ${selected ? 'border-indigo-600 bg-indigo-50 ring-2 ring-indigo-200' : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'}`;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${letters[idx]}</span><span class="text-sm sm:text-base text-slate-800">${opt}</span>`;
+        btn.addEventListener('click', () => {
+          state.answers[q.code] = idx;
+          startStopwatchIfNeeded();
+          renderQuestion();
+        });
+        optWrap.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev-q').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next-q').disabled = state.currentIndex === state.questions.length - 1;
+
+      const dots = document.getElementById('q-nav-dots');
+      dots.innerHTML = '';
+      state.questions.forEach((item, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        const isAns = state.answers[item.code] !== undefined;
+        const isCur = i === state.currentIndex;
+        d.textContent = i + 1;
+        d.className = `w-full sm:w-7 h-7 rounded-lg text-xs font-semibold transition ${isCur ? 'bg-indigo-600 text-white ring-2 ring-indigo-300' : isAns ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`;
+        d.addEventListener('click', () => { state.currentIndex = i; renderQuestion(); });
+        dots.appendChild(d);
+      });
+    }
+
+    function renderResults(res) {
+      state.lastResult = res;
+      try { sessionStorage.setItem('m33_last_attempt_id', String(res.attempt_id || res.id || '')); } catch (e) {}
+      document.getElementById('res-title').textContent = res.age ? `${res.name} (Age ${res.age})` : res.name;
+      document.getElementById('res-subtitle').textContent = res.is_benchmark ? 'Standard Deviation IQ Reference Baseline (Mean 100, SD 15)' : `Synced permanently to Cloud PostgreSQL · Accuracy ${res.accuracy_pct}%`;
+      document.getElementById('kpi-iq').textContent = res.composite_iq;
+      const diff = res.composite_iq - 100;
+      document.getElementById('kpi-percentile').textContent = `Est. ${res.percentile}th percentile · ${diff >= 0 ? '+' : ''}${diff} vs World Avg (100)`;
+      document.getElementById('kpi-dominant').textContent = res.dominant_category;
+      const domObj = (res.category_scores || []).find(c => c.name === res.dominant_category);
+      document.getElementById('kpi-dominant-pct').textContent = domObj ? `${domObj.percentage}% (Category IQ ${domObj.category_iq})` : '';
+      document.getElementById('kpi-accuracy').textContent = `${res.accuracy_pct}%`;
+      document.getElementById('kpi-raw').textContent = `${res.raw_correct} of ${res.total_questions} correct`;
+      document.getElementById('kpi-time').textContent = fmtTime(res.elapsed_seconds);
+
+      const labels = res.category_scores.map(c => c.name);
+      const iqVals = res.category_scores.map(c => c.category_iq);
+      const pctVals = res.category_scores.map(c => c.percentage);
+      const colors = res.category_scores.map(c => c.color);
+      const totalPct = pctVals.reduce((a, b) => a + b, 0);
+
+      destroyChart('resRadar');
+      state.charts.resRadar = new Chart(document.getElementById('chart-res-radar'), {
+        type: 'radar',
+        data: {
+          labels,
+          datasets: [
+            { label: `${res.name} Category IQ`, data: iqVals, backgroundColor: 'rgba(79,70,229,0.2)', borderColor: '#4f46e5', pointBackgroundColor: colors, borderWidth: 2 },
+            { label: 'World Average (100)', data: labels.map(() => 100), backgroundColor: 'rgba(100,116,139,0.12)', borderColor: '#64748b', borderDash: [5, 4], borderWidth: 2, pointRadius: 2 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 60, max: 150 } } }
+      });
+
+      destroyChart('resPie');
+      state.charts.resPie = new Chart(document.getElementById('chart-res-pie'), {
+        type: 'doughnut',
+        data: totalPct > 0
+          ? { labels, datasets: [{ data: pctVals, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] }
+          : { labels: ['No Correct Answers Yet'], datasets: [{ data: [1], backgroundColor: ['#cbd5e1'], borderWidth: 0 }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: window.innerWidth < 640 ? 'bottom' : 'right', labels: { boxWidth: window.innerWidth < 640 ? 10 : 14, padding: window.innerWidth < 640 ? 8 : 12, font: { size: window.innerWidth < 640 ? 10 : 12 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (totalPct <= 0) return ' 0% across all categories';
+                  const share = ((ctx.parsed / totalPct) * 100).toFixed(1);
+                  const cs = res.category_scores[ctx.dataIndex];
+                  return ` ${ctx.label}: ${share}% of profile (Score ${ctx.parsed}% · IQ ${cs.category_iq})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      destroyChart('resBar');
+      state.charts.resBar = new Chart(document.getElementById('chart-res-bar'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: `${res.name} Category IQ`, data: iqVals, backgroundColor: colors, borderRadius: 6 },
+            { label: 'World Average (100)', data: labels.map(() => 100), backgroundColor: 'rgba(148,163,184,0.45)', borderColor: '#64748b', borderWidth: 1, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 60, max: 150 } } }
+      });
+    }
+
+    function renderLeaderboardUI() {
+      const sorted = state.leaderboard || [];
+      const wa = state.worldAverage;
+      document.getElementById('lb-count-badge').textContent = sorted.length;
+      document.getElementById('lb-kpi-total').textContent = sorted.length;
+
+      if (sorted.length > 0) {
+        const avg = (sorted.reduce((a, b) => a + b.composite_iq, 0) / sorted.length).toFixed(1);
+        document.getElementById('lb-kpi-avg').textContent = avg;
+        document.getElementById('lb-kpi-top').textContent = `${sorted[0].composite_iq} (${sorted[0].name})`;
+        const dist = {};
+        sorted.forEach(e => { dist[e.dominant_category] = (dist[e.dominant_category] || 0) + 1; });
+        const distSorted = Object.entries(dist).sort((a, b) => b[1] - a[1]);
+        document.getElementById('lb-kpi-common').textContent = `${distSorted[0][0]} (${distSorted[0][1]})`;
+
+        destroyChart('lbPie');
+        state.charts.lbPie = new Chart(document.getElementById('chart-lb-pie'), {
+          type: 'pie',
+          data: {
+            labels: distSorted.map(([k]) => k),
+            datasets: [{ data: distSorted.map(([, v]) => v), backgroundColor: distSorted.map(([k]) => (state.categories.find(c => c.name === k) || {}).color || '#6366f1'), borderColor: '#fff', borderWidth: 2 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: window.innerWidth < 640 ? 'bottom' : 'right' },
+              tooltip: { callbacks: { label: (ctx) => { const sum = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1; return ` ${ctx.label}: ${ctx.parsed} (${((ctx.parsed / sum) * 100).toFixed(1)}%)`; } } }
+            }
+          }
+        });
+      }
+
+      destroyChart('lbBar');
+      state.charts.lbBar = new Chart(document.getElementById('chart-lb-bar'), {
+        type: 'bar',
+        data: {
+          labels: ['World Average', ...sorted.map(e => `${e.name} (${e.age})`)],
+          datasets: [{ label: 'Composite IQ', data: [100, ...sorted.map(e => e.composite_iq)], backgroundColor: ['#64748b', ...sorted.map(e => e.composite_iq >= 100 ? '#4f46e5' : '#0284c7')], borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 60, max: 155 } } }
+      });
+
+      const palette = ['#4f46e5', '#059669', '#e11d48'];
+      destroyChart('lbRadar');
+      state.charts.lbRadar = new Chart(document.getElementById('chart-lb-radar'), {
+        type: 'radar',
+        data: {
+          labels: state.categories.map(c => c.name),
+          datasets: [
+            { label: 'World Average (IQ 100)', data: state.categories.map(() => 100), borderColor: '#64748b', backgroundColor: 'rgba(100,116,139,0.12)', borderDash: [5, 4], borderWidth: 2 },
+            ...sorted.slice(0, 3).map((e, i) => ({
+              label: `${e.name} (IQ ${e.composite_iq})`,
+              data: e.category_scores.map(cs => cs.category_iq),
+              borderColor: palette[i % palette.length],
+              backgroundColor: palette[i % palette.length] + '22',
+              borderWidth: 2
+            }))
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 60, max: 150 } } }
+      });
+
+      const tbody = document.getElementById('lb-table-body');
+      tbody.innerHTML = '';
+      const rows = [...sorted.map(e => ({ ...e, _rank: '#' + e.rank })), ...(wa ? [{ ...wa, _rank: 'AVG' }] : [])]
+        .sort((a, b) => (b.composite_iq - a.composite_iq) || (a.is_benchmark ? 1 : -1));
+
+      rows.forEach(e => {
+        const isBench = Boolean(e.is_benchmark);
+        const tr = document.createElement('tr');
+        tr.className = isBench ? 'bg-slate-50 font-medium' : 'hover:bg-slate-50';
+        const diff = e.composite_iq - 100;
+        const deltaHtml = isBench ? '' : `<span class="ml-1 text-[11px] font-semibold ${diff >= 0 ? 'text-emerald-600' : 'text-amber-600'}">(${diff >= 0 ? '+' : ''}${diff})</span>`;
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-bold ${isBench ? 'text-slate-500' : 'text-slate-700'}">${e._rank}</td>
+          <td class="px-4 py-3 font-semibold text-slate-900">${e.name}${isBench ? ' <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Baseline</span>' : ''}</td>
+          <td class="px-4 py-3 text-slate-600">${e.age !== null ? e.age : 'All'}</td>
+          <td class="px-4 py-3 font-extrabold ${isBench ? 'text-slate-700' : 'text-indigo-700'}">${e.composite_iq}${deltaHtml}</td>
+          <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${isBench ? 'bg-slate-200 text-slate-700' : 'bg-indigo-50 text-indigo-700'}">${e.dominant_category}</span></td>
+          <td class="px-4 py-3 text-slate-700">${e.accuracy_pct}% (${e.raw_correct}/${e.total_questions})</td>
+          <td class="px-4 py-3 font-mono text-slate-600">${fmtTime(e.elapsed_seconds)}</td>
+          <td class="px-4 py-3 text-right"><button type="button" data-inspect-id="${e.id}" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Inspect</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-inspect-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-inspect-id');
+          const found = (wa && String(wa.id) === id) ? wa : sorted.find(x => String(x.id) === id);
+          if (found) { renderResults(found); switchView('results'); }
+        });
+      });
+    }
+
+    async function loadLeaderboard() {
+      try {
+        const resp = await fetch('/api/leaderboard/?_t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        state.leaderboard = data.entries || [];
+        state.worldAverage = data.world_average || null;
+        renderLeaderboardUI();
+      } catch (e) {}
+    }
+
+    async function init() {
+      initTheme();
+      const qResp = await fetch('/api/questions/');
+      const qData = await qResp.json();
+      state.categories = qData.categories;
+      state.questions = qData.questions;
+
+      const grid = document.getElementById('intake-categories-grid');
+      state.categories.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-2.5';
+        div.innerHTML = `<span class="w-3 h-3 rounded-full mt-1 shrink-0" style="background:${c.color}"></span><div><div class="text-xs font-bold text-slate-800">${c.name}</div><div class="text-[11px] text-slate-500 leading-snug mt-0.5">${c.description}</div></div>`;
+        grid.appendChild(div);
+      });
+
+      document.getElementById('intake-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const age = parseInt(document.getElementById('input-age').value, 10);
+        if (!name || !age || age < 5 || age > 120) { showToast('Please enter a valid name and age (5-120).'); return; }
+        state.participant = { name, age };
+        state.currentIndex = 0;
+        state.answers = {};
+        state.timerStarted = false;
+        state.elapsedSeconds = 0;
+        switchView('test');
+        renderQuestion();
+      });
+
+      document.getElementById('btn-prev-q').addEventListener('click', () => { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); } });
+      document.getElementById('btn-next-q').addEventListener('click', () => { if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); } });
+      document.getElementById('btn-reset-during-test').addEventListener('click', resetForNewParticipant);
+      document.getElementById('btn-reset-from-results').addEventListener('click', resetForNewParticipant);
+      document.getElementById('btn-new-taker-from-lb').addEventListener('click', resetForNewParticipant);
+      document.getElementById('btn-share-link').addEventListener('click', copyShareLink);
+      document.getElementById('btn-share-link-lb').addEventListener('click', copyShareLink);
+      document.getElementById('btn-refresh-lb').addEventListener('click', async () => { await loadLeaderboard(); showToast('Synced latest cloud results.'); });
+      document.getElementById('btn-go-lb-from-intake').addEventListener('click', async () => { await loadLeaderboard(); switchView('leaderboard'); });
+      document.getElementById('btn-view-lb-from-results').addEventListener('click', async () => { await loadLeaderboard(); switchView('leaderboard'); });
+
+      document.getElementById('nav-test').addEventListener('click', () => switchView(state.participant.name ? 'test' : 'intake'));
+      document.getElementById('nav-results').addEventListener('click', () => {
+        if (!state.lastResult) { showToast('Complete a test or click Inspect on any leaderboard entry.'); return; }
+        switchView('results');
+      });
+      document.getElementById('nav-leaderboard').addEventListener('click', async () => { await loadLeaderboard(); switchView('leaderboard'); });
+
+      document.getElementById('btn-submit-test').addEventListener('click', async () => {
+        stopStopwatch();
+        const resp = await fetch('/api/submit/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+          body: JSON.stringify({
+            name: state.participant.name,
+            age: state.participant.age,
+            elapsed_seconds: state.elapsedSeconds,
+            answers: state.answers
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) { showToast(data.error || 'Submission failed.'); return; }
+        renderResults(data);
+        await loadLeaderboard();
+        switchView('results');
+        showToast('Saved permanently to Cloud PostgreSQL!');
+      });
+
+      await loadLeaderboard();
+      // Restore last inspected/completed result after page refresh if present
+      try {
+        const lastId = sessionStorage.getItem('m33_last_attempt_id');
+        if (lastId) {
+          const found = state.leaderboard.find(x => String(x.id) === lastId);
+          if (found) state.lastResult = found;
+        }
+      } catch (e) {}
+
+      // Live 5-second cloud sync while viewing Leaderboard + immediate sync on tab focus
+      setInterval(() => {
+        if (!document.getElementById('view-leaderboard').classList.contains('hidden')) loadLeaderboard();
+      }, 5000);
+      window.addEventListener('focus', () => loadLeaderboard());
+      switchView('intake');
+    }
+
+    init();
+  </script>
+</body>
+</html>
